@@ -1,0 +1,27 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Lab runtime artifacts (traces, summaries, server-side canary alerts)
+trace_*.ndjson
+summary_*.json
+mcp_canary_alerts.jsonl
+*.jsonl
+*.bak
+
+# Cloned third-party tooling & generated decoy artifacts
+SpikeStrip/
+site-planted/
+private/
+artifacts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

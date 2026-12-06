@@ -1,0 +1,4 @@
+cluster: jupiter-dev-node-04
+gpu_architecture: NVIDIA GH200 Grace Hopper
+interconnect: InfiniBand NDR 400Gbps
+power_cap_watts: 1000

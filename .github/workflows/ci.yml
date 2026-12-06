@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Bytecode syntax check
+        run: python -m py_compile agy_otel_bridge.py mcp_tarpit.py tests/test_agy_otel_bridge.py tests/test_mcp_tarpit.py
+
+      - name: Run unit and stdio MCP tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate shell scripts syntax
+        run: |
+          bash -n scripts/start_aspire_hardened.sh
+          bash -n labs/part2-benchmark/run_part2_benchmark.sh
+          bash -n labs/part3-deception-tarpit/run_wave1_spikestrip.sh
+          bash -n labs/part3-deception-tarpit/run_wave2_mcp_tarpit.sh
